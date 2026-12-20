@@ -8,7 +8,21 @@ curl -LO https://github.com/Ur-Solutions/the-far-blue-releases/releases/latest/d
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-Check the app's signature and notarization after installing it:
+On Windows, in PowerShell:
+
+```powershell
+cd ~\Downloads
+Invoke-WebRequest https://github.com/Ur-Solutions/the-far-blue-releases/releases/latest/download/SHA256SUMS -OutFile SHA256SUMS
+$sums = Get-Content SHA256SUMS -Raw
+Get-ChildItem The-Far-Blue-*-win-x64* | ForEach-Object {
+  $hash = (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower()
+  if ($sums -match "$hash [ *]$($_.Name)") { "OK $($_.Name)" } else { "MISMATCH $($_.Name)" }
+}
+```
+
+The Windows build is not code-signed yet, so the checksum is the only way to confirm a download is ours.
+
+Check the Mac app's signature and notarization after installing it:
 
 ```sh
 codesign --verify --deep --strict --verbose=2 "/Applications/The Far Blue.app"
@@ -34,4 +48,4 @@ console.log(ok ? "signature valid" : "SIGNATURE INVALID")
 console.log(JSON.parse(Buffer.from(payload, "base64")))'
 ```
 
-The description names the version, the network protocol it speaks, the macOS it requires, and the URL, size and SHA-256 checksum of each download.
+The description names the version, the network protocol it speaks, the macOS and Windows versions it requires, and the URL, size and SHA-256 checksum of each download. Downloads are keyed by platform (`darwin-arm64`, `darwin-x64`, `win32-x64`), and the app also checks the file name, so a Mac never installs a Windows update or the reverse.
