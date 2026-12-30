@@ -20,7 +20,14 @@ Get-ChildItem The-Far-Blue-*-win-x64* | ForEach-Object {
 }
 ```
 
-The Windows build is not code-signed yet, so the checksum is the only way to confirm a download is ours.
+Windows builds are signed by Ur Solutions AS from 0.5.0 on. Windows may still show a SmartScreen prompt for a while as the signature builds reputation. Check the signature in PowerShell:
+
+```powershell
+Get-ChildItem The-Far-Blue-*-win-x64-setup.exe | Get-AuthenticodeSignature |
+  Format-List Path, Status, @{ n = 'Signer'; e = { $_.SignerCertificate.Subject } }, @{ n = 'Timestamp'; e = { $_.TimeStamperCertificate.Subject } }
+```
+
+`Status` must be `Valid`, and the signer `CN=Ur Solutions AS, O=Ur Solutions AS, L=Oslo, S=Oslo, C=NO`. Check the installed app the same way with `Get-AuthenticodeSignature "$env:LOCALAPPDATA\Programs\the-far-blue-desktop\The Far Blue.exe"`. Releases up to 0.4.0 are not signed; for those, the checksum is the only way to confirm a download is ours.
 
 Check the Mac app's signature and notarization after installing it:
 

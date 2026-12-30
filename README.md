@@ -18,7 +18,7 @@ You need macOS 13 or later and a GPU with WebGL 2. Distant terrain is demanding;
 
 1. Open the [latest release](../../releases/latest) and download `The-Far-Blue-<version>-win-x64-setup.exe`.
 2. Run it. It installs for your Windows user only, without admin rights, and adds The Far Blue to the Start menu and the desktop.
-3. The Windows build is not code-signed yet, so Microsoft Defender SmartScreen shows **Windows protected your PC**. Choose **More info**, check that the app is `The-Far-Blue-<version>-win-x64-setup.exe`, then choose **Run anyway**. To be sure the file is ours, compare it with `SHA256SUMS` first; see [verifying downloads](docs/verifying.md).
+3. The installer and the app are signed by Ur Solutions AS. Microsoft Defender SmartScreen may still show **Windows protected your PC** for a while as the signature builds reputation. If it does, choose **More info**, check that the publisher is **Ur Solutions AS**, then choose **Run anyway**. To check the signature or the checksum yourself, see [verifying downloads](docs/verifying.md).
 
 You need 64-bit Windows 10 or 11 and a GPU with WebGL 2. The `win-x64.zip` is a portable copy: unzip it anywhere and run `The Far Blue.exe`. It does not update itself.
 
@@ -32,7 +32,7 @@ Saves stay on your computer: on a Mac in `~/Library/Application Support/The Far 
 
 The app checks for a new version shortly after it starts and every few hours. It downloads the update in the background and installs it the next time you quit. On a Mac you can install sooner with **The Far Blue → Restart to Update**. An update never interrupts play.
 
-Every update is checked before it is installed: the release description must carry Ur Solutions' signature, and the download must match its SHA-256 checksum. On a Mac, macOS must also confirm the new app is signed by the same developer. On Windows, the signed checksum is the check, because the Windows build is not code-signed yet. A Mac only ever takes a Mac update and Windows only a Windows update. If any check fails or the download is interrupted, the app you have keeps working, and it tries again later. You can always install a release by hand from this page.
+Every update is checked before it is installed: the release description must carry Ur Solutions' signature, and the download must match its SHA-256 checksum. On a Mac, macOS must also confirm the new app is signed by the same developer. On Windows, the signed checksum is the check. A Mac only ever takes a Mac update and Windows only a Windows update. If any check fails or the download is interrupted, the app you have keeps working, and it tries again later. You can always install a release by hand from this page.
 
 Update checks contact `raw.githubusercontent.com` and `github.com`. The game sends no other network traffic and collects no data.
 
